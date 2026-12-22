@@ -11,16 +11,13 @@ from pydantic import BaseModel
 BASE_DIR = Path(__file__).parent
 UPLOAD_DIR = BASE_DIR / "static" / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-MAX_SIZE = 5 * 1024 * 1024  # 5 МБ
-# первые байты настоящих PNG и JPG
+MAX_SIZE = 5 * 1024 * 1024  
 SIGNATURES = {b"\x89PNG\r\n\x1a\n": ".png", b"\xff\xd8\xff": ".jpg"}
 
 app = FastAPI(title="FastAPI CRUD")
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 templates = Jinja2Templates(directory=BASE_DIR / "templates")
 
-# Redis без пароля на порту по умолчанию.
-# protocol=2 нужен, так как Redis 5 для Windows не понимает RESP3
 redis_client = redis.Redis(
     host="localhost", port=6379, protocol=2,
     socket_connect_timeout=1, socket_timeout=1,
@@ -44,7 +41,6 @@ class User(BaseModel):
     items: list[Item] = []
 
 
-# База в памяти: после перезапуска очищается
 items: list[Item] = []
 
 
