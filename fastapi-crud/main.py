@@ -126,3 +126,7 @@ def user_page(request: Request, user_id: int):
     if user_id < 0 or user_id >= len(users):
         raise HTTPException(status_code=404, detail="User not found")
     return templates.TemplateResponse(request, "user.html", {"user": users[user_id]})
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
