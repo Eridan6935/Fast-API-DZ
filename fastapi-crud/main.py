@@ -10,8 +10,8 @@ from pydantic import BaseModel
 BASE_DIR = Path(__file__).parent
 UPLOAD_DIR = BASE_DIR / "static" / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
-MAX_SIZE = 5 * 1024 * 1024  # 5 МБ
-# первые байты настоящих PNG и JPG
+MAX_SIZE = 5 * 1024 * 1024
+
 SIGNATURES = {b"\x89PNG\r\n\x1a\n": ".png", b"\xff\xd8\xff": ".jpg"}
 
 app = FastAPI(title="FastAPI CRUD")
@@ -24,7 +24,7 @@ class Item(BaseModel):
     description: str
 
 
-# База в памяти: после перезапуска очищается
+
 items: list[Item] = []
 
 
