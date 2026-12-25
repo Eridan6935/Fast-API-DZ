@@ -131,7 +131,6 @@ def user_page(request: Request, user_id: int):
     return templates.TemplateResponse(request, "user.html", {"user": users[user_id]})
 
 
-# ---------- Heroes (SQLModel + SQLite) ----------
 
 @app.post("/heroes/")
 def create_hero(hero: Hero, session: SessionDep) -> Hero:
